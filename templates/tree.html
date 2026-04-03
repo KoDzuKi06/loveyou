@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>тхэнк ю</title>
+    <link rel="stylesheet" href="{% static 'css/tree.css' %}">
+</head>
+<body>
+    <!-- Падающие сердца в фоне -->
+    <div class="falling-hearts"></div>
+
+    <div class="main-container">
+        <!-- Левая часть с текстом -->
+        <div class="left-section">
+            <p class="intro-text">xD</p>
+            
+            <div class="love-text">
+                <p>Мало такое говорю но не думай что не люблю тебяяя</p>
+                <p>лублу проводить с тобой время, лублу всю тебя ;) </p>
+            </div>
+
+            <div class="signature-below" style="margin: 30px auto 20px; text-align: center; color: #b62b53; font-size: 20px; font-weight: 700; max-width: 700px;">
+        — ай лав ю, энд ю май фейворит персон ин зе ворлд
+            </div>
+
+            <div class="timer-info">
+                <p class="timer-label">нам 100 днеееей</p>
+                <div class="timer">
+                    <div class="time-unit">
+                        <span class="time-value" id="days">0</span>
+                        <span class="time-label">дней</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="hours">00</span>
+                        <span class="time-label">часов</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="minutes">00</span>
+                        <span class="time-label">минут</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="seconds">00</span>
+                        <span class="time-label">секунд</span>
+                    </div>
+                </div>
+
+                <script>
+                    (function() {
+                        // Устанавливаем дату: 24 декабря 2025 года (11 — это декабрь в JS)
+                        const startDate = new Date(2025, 11, 24, 0, 0, 0);
+
+                        function updateTimer() {
+                            const now = new Date();
+                            const diff = now - startDate;
+
+                            // Расчеты
+                            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                            const m = Math.floor((diff / 1000 / 60) % 60);
+                            const s = Math.floor((diff / 1000) % 60);
+
+                            // Обновление текста на странице
+                            const daysEl = document.getElementById('days');
+                            const hoursEl = document.getElementById('hours');
+                            const minsEl = document.getElementById('minutes');
+                            const secsEl = document.getElementById('seconds');
+
+                            if (daysEl) daysEl.textContent = d;
+                            if (hoursEl) hoursEl.textContent = String(h).padStart(2, '0');
+                            if (minsEl) minsEl.textContent = String(m).padStart(2, '0');
+                            if (secsEl) secsEl.textContent = String(s).padStart(2, '0');
+                        }
+
+                        // Запуск интервала
+                        setInterval(updateTimer, 1000);
+                        updateTimer(); // Инициализация сразу
+                    })();
+                </script>
+            </div>
+        </div>
+
+        <!-- Правая часть с деревом из сердец -->
+        <div class="right-section">
+            <div class="heart-background">
+                <svg class="custom-heart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff1744;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#ff6b9d;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#c41e3a;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50,90 C20,70 5,55 5,40 C5,25 15,15 27.5,15 C35,15 42.5,20 50,28 C57.5,20 65,15 72.5,15 C85,15 95,25 95,40 C95,55 80,70 50,90 Z" 
+                          fill="url(#heartGradient)" 
+                          stroke="#fff" 
+                          stroke-width="2" 
+                          stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="photo-container">
+                <img src="{% static 'images/image.png' %}" alt="Our Photo" class="flipped-photo">
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="{% static 'js/tree.js' %}"></script>
+</body>
+</html>

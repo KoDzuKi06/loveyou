@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Heart Card 💌</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>💌 Digital Heart Card</h1>
+                <p>Выражайте свои чувства!</p>
+            </div>
+
+            <div class="hearts-container">
+                <div class="heart-animation"></div>
+            </div>
+
+            <div class="card-content">
+                <div class="message-box">
+                    <textarea id="messageInput" placeholder="Напишите ваше сообщение...">Я люблю тебя ❤️</textarea>
+                </div>
+
+                <div class="controls">
+                    <div class="color-picker">
+                        <label for="heartColor">Цвет сердец:</label>
+                        <input type="color" id="heartColor" value="#ff1744">
+                    </div>
+
+                    <div class="speed-control">
+                        <label for="speed">Скорость:</label>
+                        <input type="range" id="speed" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="quantity-control">
+                        <label for="quantity">Количество:</label>
+                        <input type="range" id="quantity" min="5" max="50" value="20">
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button id="playBtn" class="btn btn-primary">▶ Запустить</button>
+                    <button id="stopBtn" class="btn btn-secondary">⏹ Остановить</button>
+                    <button id="resetBtn" class="btn btn-tertiary">🔄 Сброс</button>
+                </div>
+
+                <div class="info">
+                    <p>Кликните на кнопку "Запустить" для начала анимации сердец!</p>
+                    <p>Кол-во сердец: <span id="heartCount">0</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Создано с 💖 используя Django</p>
+        </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
